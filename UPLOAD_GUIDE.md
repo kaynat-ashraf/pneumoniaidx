@@ -1,58 +1,117 @@
-# Upload guide - Shahbaz Ali (ITECF23BSS33) - Frontend & Reporting module
+# Upload Guide - Munaza Kousar (ITECF23BSS29)
 
-You will upload your files to the team GitHub repository **from your own account**.
+## NLP & Multimodal Integration Module
 
-## One-time setup
-1. Kaynat creates an empty repository (e.g. `pneumoniadx`) and adds the other two as collaborators
-   (Settings -> Collaborators). Kaynat pushes first (it contains the base files); the others pull after that.
-2. Install Git, then set YOUR identity (use your own name and your GitHub email):
-   ```
-   git config --global user.name  "<your name>"
-   git config --global user.email "<your GitHub email>"
-   ```
-3. Clone the repo:
-   ```
-   git clone https://github.com/<owner>/pneumoniadx.git
-   cd pneumoniadx
-   git checkout -b shahbaz/api-ui
-   ```
+You will upload your files to the team GitHub repository
+from your own GitHub account.
 
-## Add your files
-Copy the contents of this folder (everything except this guide) into the cloned repository,
-keeping the same folder structure. Then commit in the steps below (one commit per step):
+## One-time Setup
 
-**Step 1**
-```
-git add pneumoniadx/inference/
-git commit -m "Add inference pipeline integrating vision, fusion, report and verification"
+1. Kaynat creates the repository and adds the other
+   team members as collaborators.
+
+2. Configure your Git identity:
+
+```bash
+git config --global user.name "Munaza Kousar"
+git config --global user.email "munazaniazi3971@gmail.com"
 ```
 
-**Step 2**
-```
-git add api/ tests/test_api_pdf.py
-git commit -m "Add FastAPI backend: /health, /predict, /report/pdf with validation"
+3. Clone the team repository:
+
+```bash
+git clone https://github.com/kaynat-ashraf/pneumoniaidx.git
+cd pneumoniaidx
 ```
 
-**Step 3**
-```
-git add pneumoniadx/report/pdf_report.py
-git commit -m "Add ReportLab PDF report generator"
+4. Create your branch:
+
+```bash
+git checkout -b Munaza
 ```
 
-**Step 4**
-```
-git add app/ tools/start_demo.ps1
-git commit -m "Add Streamlit doctor/radiologist portal and demo launcher"
+If the branch already exists locally, use:
+
+```bash
+git checkout Munaza
 ```
 
+## Add Your Files
 
-## Push and open a Pull Request
-```
-git push -u origin shahbaz/api-ui
-```
-Open a Pull Request on GitHub (shahbaz/api-ui -> main) and merge it (Kaynat's goes first).
+Copy your module files into the cloned repository,
+keeping the original folder structure.
 
-## Before the defense
-* Run the tests: `pip install -r requirements.txt` then `pytest -q`.
-* Read your files and be able to explain every one of them (data flow, why each design choice was made).
-* Check your university's policy on AI-assisted code and disclose it if required.
+### Step 1 - Clinical Text Preprocessing
+
+```bash
+git add pneumoniadx/data/text_preprocess.py tests/test_text_preprocess.py
+
+git commit -m "Add clinical text preprocessing: de-identification, sections, negation, concept mapping"
+```
+
+### Step 2 - Dataset Preparation
+
+```bash
+git add pneumoniadx/data/iu_xray.py pneumoniadx/data/symptoms.py
+
+git commit -m "Add optional IU X-Ray report preparation and synthetic symptom generator"
+```
+
+### Step 3 - LLM Integration
+
+```bash
+git add pneumoniadx/models/llm.py pneumoniadx/training/train_llm.py pneumoniadx/evaluation/text_metrics.py
+
+git commit -m "Add Llama-3 PEFT/LoRA module and LoRA report fine-tuning script"
+```
+
+### Step 4 - Multimodal Fusion
+
+```bash
+git add pneumoniadx/models/fusion.py pneumoniadx/training/train_fusion.py pneumoniadx/evaluation/ablation.py tests/test_fusion.py
+
+git commit -m "Add cross-attention multimodal fusion, training and ablation"
+```
+
+### Step 5 - Report Generation and Verification
+
+```bash
+git add pneumoniadx/report/__init__.py pneumoniadx/report/generator.py pneumoniadx/report/verifier.py tests/test_report.py
+
+git commit -m "Add report generator and consistency/unsupported-finding verifier"
+```
+
+## Push to GitHub
+
+```bash
+git push -u origin Munaza
+```
+
+## Create a Pull Request
+
+- Base branch: main
+- Compare branch: Munaza
+- Title: NLP and Multimodal Integration - Munaza Kousar
+
+Create the pull request and merge it after reviewing
+all changes.
+
+## Before the Defense
+
+- Install project dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+- Run all tests:
+
+```bash
+pytest -q
+```
+
+- Understand the data flow, NLP preprocessing,
+  LLM integration, multimodal fusion, report generation
+  and verification.
+
+- Follow the university's AI-assisted code policy.
