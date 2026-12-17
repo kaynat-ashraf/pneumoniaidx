@@ -1,0 +1,10 @@
+# Training / inference with models (install on Colab GPU or a CUDA machine)
+# torch + torchvision: install the build matching your CUDA, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2
+torchvision>=0.17
+transformers>=4.43
+peft>=0.11
+accelerate>=0.30
+bitsandbytes>=0.43; platform_system == "Linux"
+tqdm>=4.66
